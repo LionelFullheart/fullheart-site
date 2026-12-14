@@ -1,0 +1,1 @@
+export function AutumnEnvironment(){return <div className="autumn-environment" aria-hidden="true"><div className="autumn-water"/>{Array.from({length:16},(_,i)=><i key={i} style={{left:((i*29)%100)+"%",animationDelay:-(i*1.7)+"s",animationDuration:(18+i%6*3)+"s"}}/>)}</div>;}

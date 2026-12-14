@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./public-os.css";
 
 export const metadata: Metadata = {
-  title: "FullHeart Limited LLC | Software Intake",
+  title: "Fullheart Enterprises | Public Ledger",
   description:
-    "FullHeart Limited LLC builds and deploys websites, dashboards, portals, and business software with a fast intake process built for QR-driven conversions.",
+    "Public Fullheart OS — the Fullheart Enterprises public development ledger for plans, published progress, and delivery records.",
 };
 
 export default function RootLayout({

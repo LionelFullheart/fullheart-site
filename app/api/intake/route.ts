@@ -17,6 +17,7 @@ const DATA_DIR = path.join(process.cwd(), "data");
 const DATA_FILE = path.join(DATA_DIR, "intake-submissions.json");
 
 export async function POST(request: Request) {
+  if(process.env.VERCEL||process.env.LEDGER_LAUNCH_EMPTY==="1")return NextResponse.json({message:"Online requests are not enabled yet. Please email admin@fullheartenterprises.com."},{status:503});
   const body = (await request.json()) as IntakePayload;
 
   const fullName = body.fullName?.trim();

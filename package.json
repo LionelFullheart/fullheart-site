@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "ledger": "node scripts/ledger.mts",
+    "identities": "node scripts/identities.mts",
+    "publisher": "node scripts/publisher.mts"
   },
   "dependencies": {
     "next": "15.5.14",

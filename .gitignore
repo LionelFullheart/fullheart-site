@@ -2,3 +2,13 @@
 node_modules
 npm-debug.log*
 data/intake-submissions.json
+
+# Local authoring store: drafts and public records require separate backup.
+data/ledger-records/
+
+# Private provisional identity registry and its revision history.
+data/ledger-identities/
+
+# Deployment linkage and environment secrets
+.vercel/
+.env*
