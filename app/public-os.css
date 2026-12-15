@@ -121,3 +121,29 @@ body:has(.progress-overlay[open]) .public-os>main,body:has(.progress-overlay[ope
 .public-os .ledger-bottom-bar .view-all-records,.public-os .ledger-bottom-bar .panel-return{width:100%;min-width:0;max-width:600px;margin:0;min-height:42px;justify-self:center;padding:10px 16px;font-size:12px}
 .ledger-record-count{font-size:10px;color:#e5cdb4;line-height:1.5;text-align:right}
 @media(max-width:650px){.ledger-bottom-bar{grid-template-columns:minmax(100px,1fr) 1fr;gap:10px;padding-top:11px}.ledger-bottom-bar label{grid-column:1;grid-row:1;max-width:155px}.ledger-record-count{grid-column:2;grid-row:1;font-size:9px}.public-os .ledger-bottom-bar .view-all-records,.public-os .ledger-bottom-bar .panel-return{grid-column:1/-1;grid-row:2;font-size:11px}.public-os .publication-feed>.publication-card{min-height:0}}
+
+/* Founder refinement: a single quiet caption, with the ledger as the main workspace. */
+.workspace-caption{flex:0 0 auto;text-align:center;padding:0 10px 11px;border-bottom:1px solid #b6794433}
+.workspace-caption p{margin:0!important;color:#f4d9b3!important;font-size:11px;line-height:1.5!important;font-weight:600;letter-spacing:1.15px;text-transform:uppercase}
+.ledger-bottom-bar{grid-template-columns:130px minmax(0,1fr);min-height:45px;gap:18px;padding-top:11px}
+.ledger-record-count{grid-column:2;grid-row:1;justify-self:end}
+.public-os .ledger-content .ledger-empty{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:170px;margin:0;padding:28px 16px;text-align:center}
+.public-os .ledger-empty h3{margin:0 0 10px;font-size:22px;color:#fff0df}
+.public-os .ledger-empty p{margin:0;font-size:13px;color:#cbb8a5;line-height:1.6}
+@media(max-width:650px){.workspace-caption{padding:1px 2px 11px}.workspace-caption p{font-size:9px;letter-spacing:.8px}.ledger-bottom-bar{grid-template-columns:minmax(100px,1fr) 1fr;min-height:45px;gap:10px}.public-os .ledger-empty h3{font-size:20px}}
+
+/* Polished navigation and native, keyboard-accessible status control. */
+.os-reference-lockup img{transform:translateY(-3px)}
+.public-os .view-nav-button,.progress-overlay .view-nav-button{position:relative;min-height:44px;border-radius:10px;border-color:#bd875966;background:linear-gradient(180deg,#64362b88,#260f18ee);box-shadow:inset 0 1px 0 #ffe2a526,0 3px 8px #10030a55;color:#eedbc7;transition:background .18s,border-color .18s,box-shadow .18s,transform .18s;text-decoration:none}
+.public-os .view-nav-button>span:first-child,.progress-overlay .view-nav-button>span:first-child{color:#efb967;font-size:16px;line-height:1}
+.public-os .view-nav-button:hover,.progress-overlay .view-nav-button:hover{border-color:#efb967;background:linear-gradient(180deg,#75432eb8,#38151bee);box-shadow:inset 0 1px #ffe2a53b,0 3px 12px #ff8f2526;transform:translateY(-1px)}
+.public-os .view-nav-button.is-active,.progress-overlay .view-nav-button.is-active{border-color:#ffd086;background:linear-gradient(180deg,#985628dd,#472014);box-shadow:inset 0 1px #ffe8bd6b,inset 0 -2px #ffbd5266,0 0 15px #ff8b334a;color:#fff7e8}
+.public-os .view-nav-button:focus-visible,.progress-overlay .view-nav-button:focus-visible,.ledger-bottom-bar select:focus-visible{outline:2px solid #fff1c6;outline-offset:4px}
+.ledger-bottom-bar{grid-template-columns:170px minmax(0,1fr)}
+.ledger-bottom-bar label{position:relative}
+.ledger-bottom-bar label::after{content:"";position:absolute;right:16px;top:18px;width:7px;height:7px;border-right:2px solid #f2c985;border-bottom:2px solid #f2c985;transform:rotate(45deg);pointer-events:none}
+.ledger-bottom-bar select{appearance:none;-webkit-appearance:none;min-height:44px;padding:11px 38px 11px 15px;border-radius:9px;border-color:#bd8759aa;background:linear-gradient(180deg,#553022cc,#251017);box-shadow:inset 0 1px #ffe2a526,0 3px 8px #10030a44;color:#fff0d8;font-size:12px;font-weight:600;cursor:pointer;color-scheme:dark;transition:border-color .18s,box-shadow .18s}
+.ledger-bottom-bar select:hover{border-color:#f2c985;box-shadow:inset 0 1px #ffe2a53b,0 0 10px #ff8f2520}
+.ledger-bottom-bar select option{background:#2d141b;color:#fff0d8}
+@media(max-width:650px){.public-os .view-nav-button,.progress-overlay .view-nav-button{min-height:44px;font-size:10px;padding:9px 4px!important;gap:4px;border-radius:8px}.public-os .view-nav-button>span:first-child,.progress-overlay .view-nav-button>span:first-child{font-size:12px}.ledger-bottom-bar{grid-template-columns:minmax(140px,1fr) 1fr}.ledger-bottom-bar label{max-width:170px}}
+@media(prefers-reduced-motion:reduce){.public-os .view-nav-button,.progress-overlay .view-nav-button,.ledger-bottom-bar select{transition:none}.public-os .view-nav-button:hover,.progress-overlay .view-nav-button:hover{transform:none}}
