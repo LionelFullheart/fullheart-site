@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import {belongsToWorkView} from "@/lib/ledger-views";
 import {transitionWorkspace} from "@/components/workspace-transition";
 import {AutumnEnvironment} from "@/components/autumn-environment";
 import { PublicationOverlay } from "@/components/publication-overlay";
@@ -47,7 +48,7 @@ export function HomePage({publicRecords,allowExamples=true,initialPublication=nu
  const actual=publicRecords.map(r=>({slug:r.slug,company:r.subtitle,short:r.title,summary:r.description,kind:r.kind,cover:r.media?.[0],status:recordLabel(r),published:r.publicationDate,target:r.targetDelivery,art:r.kind==="progress"?"public-record progress-record":"public-record"}));
  const records=[...(examples?exampleRecords.map(r=>({...r,status:normalizeRecordStage(r.status),kind:undefined,cover:undefined})):actual)].sort((a,b)=>b.published.localeCompare(a.published)||a.slug.localeCompare(b.slug));
  const companies=Array.from(new Set(records.map(r=>r.company))).sort();
- const shown=records.filter(r=>(company==="All companies"||r.company===company)&&(view==="completed"?["Completed","Delivered"].includes(r.status):status==="All statuses"||r.status===status));
+ const shown=records.filter(r=>belongsToWorkView(r,view)&&(company==="All companies"||r.company===company)&&(view==="completed"?["Completed","Delivered"].includes(r.status):status==="All statuses"||r.status===status));
  const recordHref=(slug:string)=>(examples?"/examples/":"/ledger/")+slug;
  const selectedRecord=examples?exampleRecords.find(r=>r.slug===publication):publicRecords.find(r=>r.slug===publication);
  const overlayRecord:PublicRecord|undefined=selectedRecord?("sections" in selectedRecord?selectedRecord:{slug:selectedRecord.slug,subtitle:selectedRecord.company,title:selectedRecord.short,description:selectedRecord.summary,publicationDate:selectedRecord.published,targetDelivery:selectedRecord.target,status:selectedRecord.status,sections:[{title:"Intended outcome",text:selectedRecord.outcome},{title:"Current architecture",text:selectedRecord.baseline},{title:"Proposed upgrade",text:selectedRecord.upgrade}]}):undefined;
@@ -65,7 +66,8 @@ export function HomePage({publicRecords,allowExamples=true,initialPublication=nu
  }
  const copy=viewCopy[view];
  function reset(){change({company:"All companies",status:"All statuses"});}
- const empty=<div className="ledger-empty"><h3>{records.length?"No matching publications.":"No publications yet."}</h3><p>{records.length?"Adjust the status filter or return to all publications.":"Official publications will appear here."}</p>{records.length>0&&<button onClick={reset}>Reset filters</button>}</div>;
+ const workView=view==="deliverables"||view==="completed";
+ const empty=<div className="ledger-empty"><h3>{workView&&!records.some(r=>belongsToWorkView(r,view))?(view==="completed"?"No delivered work published yet.":"No deliverables published yet."):records.length?"No matching publications.":"No publications yet."}</h3><p>{workView&&!records.some(r=>belongsToWorkView(r,view))?(view==="completed"?"Published delivery records will appear here.":"Published work records will appear here as development begins."):records.length?"Adjust the status filter or return to all publications.":"Official publications will appear here."}</p>{records.some(r=>belongsToWorkView(r,view))&&<button onClick={reset}>Reset filters</button>}</div>;
  return <div className="ledger-shell reference-shell public-os"><AutumnEnvironment/><LedgerHeader activeView={view} onNavigate={navigate}/><main id="main-content">
  <div className="reference-stage"><section hidden className="ledger-intro" id="about-ledger"><div className="ledger-kicker">THE FULLHEART PUBLIC LEDGER</div><h1>Our work.<br/>Our commitments.<br/><em>Our progress.</em></h1><span className="intro-rule"/><p><strong>Transparent by design.</strong> Published local records are read from a persistent store.</p><div className="commitment-steps"><a href="/?view=deliverables&status=Proposed" onClick={e=>{e.preventDefault();change({view:"deliverables",status:"Proposed",company:"All companies"},true);}}><Layers/><strong>Plans</strong><span>Approved<br/>commitments</span></a><span className="step-arrow" aria-hidden="true">›</span><a href="/?view=updates&status=In+progress" onClick={e=>{e.preventDefault();change({view:"updates",status:"In progress",company:"All companies"},true);}}><span className="step-gear" aria-hidden="true">⚙</span><strong>Progress</strong><span>Development<br/>& updates</span></a><span className="step-arrow" aria-hidden="true">›</span><a href="/?view=completed" onClick={e=>{e.preventDefault();navigate("completed");}}><span className="step-check" aria-hidden="true">✓</span><strong>Delivery</strong><span>Completed<br/>work</span></a></div></section>
  <section className={"publication-section central-view view-"+view} id="publications" aria-labelledby={publication?"overlay-title":"publication-title"}><div className="ledger-content" hidden={!!publication}><header className="workspace-caption"><h2 id="publication-title" className="sr-only" tabIndex={-1}>{copy.title}</h2><p>{view==="home"?"Official company plans, upgrades, and deliverables":copy.subtitle}</p></header>
