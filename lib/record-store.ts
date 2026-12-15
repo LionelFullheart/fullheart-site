@@ -1,8 +1,11 @@
 import {emptyLedgerLaunch} from "./launch-mode.ts";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import releasedPublications from "./released-publications.json" with {type:"json"};
+import {validateRecord} from "./record-schema.ts";
 import { validateStored, type PublicRecord } from "./record-schema.ts";
 export async function getPublicRecords(): Promise<PublicRecord[]> {
+ if(process.env.VERCEL==="1")return releasedPublications.map(record=>validateRecord(record)).filter(record=>record.publicationDate<=new Date().toISOString().slice(0,10));
  if(emptyLedgerLaunch())return [];
  const directory=process.env.LEDGER_DATA_DIR||path.join(process.cwd(),"data","ledger-records");
  let names:string[];try{names=await readdir(directory);}catch(error){if((error as NodeJS.ErrnoException).code==="ENOENT")return [];throw error;}

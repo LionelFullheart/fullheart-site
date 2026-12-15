@@ -1,0 +1,46 @@
+[
+  {
+    "resources": [
+      {
+        "id": "publication-page-1",
+        "title": "Official publication page 1",
+        "src": "/ledger-documents/second-self-management-publication-page-1.png",
+        "type": "PNG"
+      }
+    ],
+    "kind": "publication",
+    "media": [
+      {
+        "src": "/ledger-media/fullheart-publication-tile.png",
+        "alt": "Fullheart Publication flaming-heart wordmark on white",
+        "caption": "Publication identity artwork.",
+        "illustrative": true
+      }
+    ],
+    "slug": "second-self-technologies-management-agreement",
+    "subtitle": "FullHeart Enterprises, LLC · Company publication",
+    "title": "Management agreement with Second Self Technologies, Inc.",
+    "description": "A record of the management services agreement effective May 13, 2026, covering centralized management, governance and operational support, with enterprise software development and deployment within its scope.",
+    "publicationDate": "2026-12-15",
+    "targetDelivery": "",
+    "status": "Proposed",
+    "sections": [
+      {
+        "title": "Management agreement",
+        "text": "FullHeart Enterprises, LLC and Second Self Technologies, Inc. entered into a management services agreement effective May 13, 2026. The agreement establishes a framework for centralized management, strategic oversight, governance and operational support during Second Self Technologies’ development and growth.\n\nThe arrangement is between affiliated companies under common ownership. FullHeart Enterprises, LLC is the manager under the agreement; Second Self Technologies, Inc. is the company receiving the management services."
+      },
+      {
+        "title": "Management and enterprise support",
+        "text": "The agreement’s service scope includes operational infrastructure, workflow and reporting systems, administrative support, and enterprise software development and deployment. These functions provide a framework for coordinating management and technology support as the company develops.\n\nSpecific software products, implementation schedules and deployment details are not being announced in this publication. The inclusion of software services within the agreement does not mean that a particular product has been delivered, licensed or placed into operation."
+      },
+      {
+        "title": "A record of the agreement",
+        "text": "This publication records the management relationship and its agreed service scope. Subsequent public records may describe individual initiatives, development progress and delivered outcomes as information is approved for public release."
+      },
+      {
+        "title": "Source",
+        "text": "Management Services Agreement between FullHeart Enterprises, LLC and Second Self Technologies, Inc., effective May 13, 2026; sections 1–2, 8, 10, 12–13 and signature page."
+      }
+    ]
+  }
+]

@@ -19,22 +19,22 @@ const viewCopy:Record<NavigationView,{title:string;subtitle:string}>={
 };
 type ViewState={view:NavigationView;examples:boolean;company:string;status:string};
 const initialState:ViewState={view:"home",examples:false,company:"All companies",status:"All statuses"};
-export function HomePage({publicRecords,allowExamples=true}:{publicRecords:PublicRecord[];allowExamples?:boolean}) {
+export function HomePage({publicRecords,allowExamples=true,initialPublication=null}:{publicRecords:PublicRecord[];allowExamples?:boolean;initialPublication?:string|null}) {
  const router=useRouter();
  useEffect(()=>{const timer=window.setInterval(()=>{if(document.visibilityState==="visible"&&!document.querySelector("dialog[open],.inline-publication"))router.refresh();},15000);return()=>window.clearInterval(timer);},[router]);
  const [state,setState]=useState<ViewState>(initialState);
- const [publication,setPublication]=useState<string|null>(null);
+ const [publication,setPublication]=useState<string|null>(initialPublication);
  const {view,examples,company,status}=state;
  function restore(){
   const q=new URLSearchParams(window.location.search),raw=q.get("view");
   const nextView=raw==="companies"?"home":navigationViews.includes(raw as NavigationView)?raw as NavigationView:q.get("status")==="Completed"?"completed":"home";
   const rawStatus=normalizeRecordStage(q.get("status")||"All statuses");
   const next={view:nextView,examples:allowExamples&&q.get("examples")==="1",company:"All companies",status:rawStatus};
-  setState(next);setPublication(q.get("publication"));
+  setState(next);setPublication(q.get("publication")||(window.location.pathname.startsWith("/ledger/")?initialPublication:null));
  }
  useEffect(()=>{restore();const back=()=>{restore();requestAnimationFrame(()=>{if(!document.querySelector("dialog[open],.inline-publication"))document.getElementById("publication-title")?.focus({preventScroll:true});});};window.addEventListener("popstate",back);return()=>window.removeEventListener("popstate",back);},[]);
  function change(patch:Partial<ViewState>,focus=false){
-  const next={...state,...patch};transitionWorkspace(()=>setState(next));const url=new URL(window.location.href);
+  const next={...state,...patch};transitionWorkspace(()=>setState(next));const url=new URL(window.location.href);if(url.pathname.startsWith("/ledger/"))url.pathname="/";
   for(const key of ["view","examples","company","status"])url.searchParams.delete(key);
   if(next.view!=="home")url.searchParams.set("view",next.view);
   if(next.examples)url.searchParams.set("examples","1");
@@ -61,7 +61,7 @@ export function HomePage({publicRecords,allowExamples=true}:{publicRecords:Publi
  }
  function closePublication(){
   if(window.history.state?.fullheartPublication){window.history.back();return;}
-  const url=new URL(window.location.href);url.searchParams.delete("publication");window.history.replaceState({},"",url.pathname+url.search+url.hash);transitionWorkspace(()=>setPublication(null));
+  const url=new URL(window.location.href);url.searchParams.delete("publication");if(url.pathname.startsWith("/ledger/"))url.pathname="/";window.history.replaceState({},"",url.pathname+url.search+url.hash);transitionWorkspace(()=>setPublication(null));
  }
  const copy=viewCopy[view];
  function reset(){change({company:"All companies",status:"All statuses"});}
