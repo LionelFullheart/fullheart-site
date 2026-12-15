@@ -1,0 +1,11 @@
+.software-coming-soon{min-height:100dvh;background:#fff;color:#292320;display:flex;align-items:center;justify-content:center;padding:70px 24px;font-family:Arial,Helvetica,sans-serif}
+.software-coming-soon-content{width:100%;max-width:1000px;text-align:center}
+.limited-coming-soon-logo{display:block;width:100%;max-width:900px;height:auto;margin:0 auto 58px}
+.software-coming-soon-message{max-width:580px;margin:auto}
+.software-coming-soon-eyebrow{margin:0 0 16px!important;color:#bc360b!important;font-size:11px!important;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+.software-coming-soon-message h2{margin:0 0 22px;font-size:clamp(30px,4.5vw,48px);line-height:1.15;font-weight:500;letter-spacing:-1.6px;color:#25201d}
+.software-coming-soon-message>p{color:#746b66;font-size:16px;line-height:1.8;margin:0}
+.software-coming-soon-return{display:inline-flex;gap:12px;align-items:center;color:#786c65;font-size:12px;text-decoration:none;margin-top:58px;padding:12px 4px;border-bottom:1px solid #dfd5ce}
+.software-coming-soon-return:hover{color:#bb360c;border-color:#bb360c}
+.software-coming-soon-return:focus-visible{outline:2px solid #bc360b;outline-offset:5px}
+@media(max-width:600px){.software-coming-soon{padding:50px 24px}.limited-coming-soon-logo{margin-bottom:44px}.software-coming-soon-message h2{letter-spacing:-1px}.software-coming-soon-message>p{font-size:14px}.software-coming-soon-return{margin-top:42px}.software-desktop-break{display:none}}
