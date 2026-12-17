@@ -1,5 +1,67 @@
 [
   {
+    "slug": "second-self-technologies-initial-management-consultation",
+    "kind": "publication",
+    "subtitle": "FullHeart Enterprises, LLC · Management consulting publication",
+    "title": "Initial management consultation report — Second Self Technologies, Inc.",
+    "description": "The intended business management and organizational consulting scope associated with the May 13, 2026 consultation and management agreement. A retrospective report prepared December 17, 2026.",
+    "publicationDate": "2026-12-17",
+    "targetDelivery": "",
+    "status": "Proposed",
+    "sections": [
+      {
+        "title": "Document information",
+        "text": "FULLHEART ENTERPRISES\nBusiness Management & Organizational Consulting\nINITIAL MANAGEMENT CONSULTATION REPORT\nService Provider: FullHeart Enterprises, LLC\nClient: Second Self Technologies, Inc.\nDocument ID: FHE-OPS-2026-0001-v0.1\nConsultation Date: May 13, 2026\nRetrospective Report Preparation Date: December 17, 2026\nClassification: Corporate Management Services"
+      },
+      {
+        "title": "Purpose of Consultation",
+        "text": "This retrospective report records the intended business management and organizational consulting scope for Second Self Technologies, Inc., associated with the May 13, 2026 consultation date confirmed by the Founder. It summarizes the management framework reflected in the agreement executed that day; it is not a contemporaneous transcript or evidence that this report was issued on that date."
+      },
+      {
+        "title": "Areas of Assessment",
+        "text": "The intended assessment and advisory scope covers the following areas:\nBusiness organization and corporate structure.\nCorporate governance and administrative oversight.\nInternal operational systems and workflows.\nFinancial reporting and management coordination.\nCorporate documentation and information management.\nStrategic planning and organizational development."
+      },
+      {
+        "title": "Management Recommendations",
+        "text": "The following priorities summarize the intended organizational work. They are recommendations, not representations that implementation was complete at the consultation date:\nOrganizational Infrastructure\nEstablish a standardized corporate directory to support the organization, accessibility and management of corporate records.\nCorporate Governance\nEstablish consistent procedures for corporate meetings, executive responsibilities, organizational decisions and governance documentation.\nManagement Reporting\nImplement an upward reporting framework to facilitate the transmission of corporate reports and operational information to the designated management authority.\nOperational Standardization\nEstablish standardized documentation, reporting templates and administrative procedures to support consistent corporate operations.\nStrategic Oversight\nEstablish a structured management framework through which organizational objectives, operational requirements and corporate development can be periodically evaluated."
+      },
+      {
+        "title": "Proposed Scope of Management Services",
+        "text": "Within the management services framework, FullHeart Enterprises, LLC may provide management and organizational consulting support encompassing:\nBusiness management consulting.\nBusiness organization and management consulting.\nOrganizational infrastructure development.\nGovernance and operational advisory services.\nManagement reporting coordination.\nStrategic and administrative oversight.\nThe Management Services Agreement, FHE-ICA-2026-0001-v1.0, effective May 13, 2026, governs the parties’ responsibilities, compensation and conditions. This report summarizes intended services and does not amend the agreement or establish payment, software delivery or implementation."
+      },
+      {
+        "title": "Recommended Course of Action",
+        "text": "The recommended course is to establish implementation priorities, coordinate the agreed organizational infrastructure and document subsequent work under the management relationship. The May 13, 2026 SST meeting minutes record approval and execution of the agreement; this report does not replace those records.\nSubsequent management activities, deliverables and organizational improvements shall be documented through appropriate corporate records."
+      },
+      {
+        "title": "Consultation Acknowledgment",
+        "text": "Prepared by:\nFullHeart Enterprises, LLC\nBusiness Management & Organizational Consulting\nClient:\nSecond Self Technologies, Inc.\nClient acknowledgment of this retrospective report: Not recorded.\n© 2026 FullHeart Enterprises, LLC.\nRecord basis: Management Services Agreement FHE-ICA-2026-0001-v1.0, §§1–2 and 10; SST special meeting SST-2026-004-SM04, May 13, 2026, minutes SST-BODMIN-2026-0053-v1.0, proceedings 5–6. Consultation date confirmed by the Founder. Prepared retrospectively December 17, 2026; publication date will be recorded separately."
+      }
+    ],
+    "media": [
+      {
+        "src": "/ledger-media/fullheart-publication-tile.png",
+        "alt": "Fullheart Publication flaming-heart wordmark on white",
+        "caption": "Publication identity artwork.",
+        "illustrative": true
+      }
+    ],
+    "resources": [
+      {
+        "id": "publication-page-1",
+        "title": "Initial management consultation report — page 1",
+        "src": "/ledger-documents/second-self-initial-consultation-page-1.png",
+        "type": "PNG"
+      },
+      {
+        "id": "publication-page-2",
+        "title": "Initial management consultation report — page 2",
+        "src": "/ledger-documents/second-self-initial-consultation-page-2.png",
+        "type": "PNG"
+      }
+    ]
+  },
+  {
     "resources": [
       {
         "id": "publication-page-1",
