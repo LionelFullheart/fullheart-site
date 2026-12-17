@@ -13,7 +13,7 @@ export type StoredRecord = { record: PublicRecord; version: number; state: "draf
 export function validateRecord(input: unknown): PublicRecord {
  if(!input || typeof input!=="object" || Array.isArray(input)) throw new Error("Record must be an object.");
  const x=input as Record<string,unknown>;
- const allowed=["cover","slug","subtitle","title","description","publicationDate","targetDelivery","status","sections","kind","sourcePublicationSlug","media","measurement","milestones","resources"];
+ const allowed=["history","cover","slug","subtitle","title","description","publicationDate","targetDelivery","status","sections","kind","sourcePublicationSlug","media","measurement","milestones","resources"];
  if(Object.keys(x).some(k=>!allowed.includes(k)))throw new Error("Unknown record fields. Only public record fields are accepted.");
  function text(key:string,max:number){const v=x[key];if(typeof v!=="string"||!v.trim()||v.trim().length>max)throw new Error(key+" is required (maximum "+max+" characters).");return v.trim();}
  const slug=text("slug",80);if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))throw new Error("slug must contain lowercase words separated by hyphens.");
