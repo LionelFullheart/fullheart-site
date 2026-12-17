@@ -45,7 +45,7 @@ export function HomePage({publicRecords,allowExamples=true,initialPublication=nu
   if(focus)requestAnimationFrame(()=>{const heading=document.getElementById("publication-title");heading?.focus({preventScroll:true});if(window.matchMedia("(max-width: 900px)").matches)heading?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
  }
  function navigate(next:NavigationView){if(publication){navigateFromRecord(next);return;}change({view:next,company:"All companies",status:"All statuses"},true);}
- const actual=publicRecords.map(r=>({slug:r.slug,company:r.subtitle,short:r.title,summary:r.description,kind:r.kind,cover:r.media?.[0],status:recordLabel(r),published:r.publicationDate,target:r.targetDelivery,art:r.kind==="progress"?"public-record progress-record":"public-record"}));
+ const actual=publicRecords.map(r=>({slug:r.slug,company:r.subtitle,short:r.title,summary:r.description,kind:r.kind,cover:r.cover||r.media?.[0],status:recordLabel(r),published:r.publicationDate,target:r.targetDelivery,art:r.kind==="progress"?"public-record progress-record":"public-record"}));
  const records=[...(examples?exampleRecords.map(r=>({...r,status:normalizeRecordStage(r.status),kind:undefined,cover:undefined})):actual)].sort((a,b)=>b.published.localeCompare(a.published)||a.slug.localeCompare(b.slug));
  const companies=Array.from(new Set(records.map(r=>r.company))).sort();
  const shown=records.filter(r=>belongsToWorkView(r,view)&&(company==="All companies"||r.company===company)&&(view==="completed"?["Completed","Delivered"].includes(r.status):status==="All statuses"||r.status===status));
