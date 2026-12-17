@@ -1,13 +1,13 @@
 [
   {
     "slug": "second-self-technologies-initial-management-consultation",
-    "kind": "publication",
-    "subtitle": "FullHeart Enterprises, LLC · Management consulting publication",
-    "title": "Initial management consultation report — Second Self Technologies, Inc.",
-    "description": "The intended business management and organizational consulting scope associated with the May 13, 2026 consultation and management agreement. A retrospective report prepared December 17, 2026.",
+    "kind": "progress",
+    "subtitle": "FullHeart Enterprises, LLC · Management services",
+    "title": "Management and organizational development — Second Self Technologies, Inc.",
+    "description": "An ongoing record of business management and organizational consulting for Second Self Technologies, Inc. Begin with the initial consultation report, then the management agreement; subsequent work and supporting documents will be added as published.",
     "publicationDate": "2026-12-17",
     "targetDelivery": "",
-    "status": "Proposed",
+    "status": "In progress",
     "sections": [
       {
         "title": "Document information",
@@ -38,14 +38,7 @@
         "text": "Prepared by:\nFullHeart Enterprises, LLC\nBusiness Management & Organizational Consulting\nClient:\nSecond Self Technologies, Inc.\nClient acknowledgment of this retrospective report: Not recorded.\n© 2026 FullHeart Enterprises, LLC.\nRecord basis: Management Services Agreement FHE-ICA-2026-0001-v1.0, §§1–2 and 10; SST special meeting SST-2026-004-SM04, May 13, 2026, minutes SST-BODMIN-2026-0053-v1.0, proceedings 5–6. Consultation date confirmed by the Founder. Prepared retrospectively December 17, 2026; publication date will be recorded separately."
       }
     ],
-    "media": [
-      {
-        "src": "/ledger-media/fullheart-publication-tile.png",
-        "alt": "Fullheart Publication flaming-heart wordmark on white",
-        "caption": "Publication identity artwork.",
-        "illustrative": true
-      }
-    ],
+    "media": [],
     "resources": [
       {
         "id": "publication-page-1",
@@ -59,7 +52,13 @@
         "src": "/ledger-documents/second-self-initial-consultation-page-2.png",
         "type": "PNG"
       }
-    ]
+    ],
+    "sourcePublicationSlug": "second-self-technologies-management-agreement",
+    "measurement": {
+      "value": 1,
+      "method": "Founder-reported starting progress: initial management consultation. An estimate, not an independently verified measure of overall completion.",
+      "measuredAt": "2026-12-17"
+    }
   },
   {
     "resources": [

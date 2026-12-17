@@ -17,7 +17,7 @@ export function validateRecord(input: unknown): PublicRecord {
  function text(key:string,max:number){const v=x[key];if(typeof v!=="string"||!v.trim()||v.trim().length>max)throw new Error(key+" is required (maximum "+max+" characters).");return v.trim();}
  const slug=text("slug",80);if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))throw new Error("slug must contain lowercase words separated by hyphens.");
  function date(key:string){const v=text(key,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v).toISOString().slice(0,10)!==v)throw new Error(key+" must be a valid YYYY-MM-DD date.");return v;}
- const publicationDate=date("publicationDate"),targetDelivery=x.kind==="publication"&&(x.targetDelivery===undefined||x.targetDelivery==="")?"":date("targetDelivery");
+ const publicationDate=date("publicationDate"),targetDelivery=(x.targetDelivery===undefined||x.targetDelivery==="")?"":date("targetDelivery");
  if(!(statuses as readonly unknown[]).includes(x.status))throw new Error("Unsupported status.");
  if(targetDelivery&&x.status!=="Completed"&&targetDelivery<publicationDate)throw new Error("Target delivery must not precede publication for an active record.");
  if(x.kind!==undefined&&!["publication","progress","delivery"].includes(String(x.kind)))throw new Error("Unsupported record kind.");

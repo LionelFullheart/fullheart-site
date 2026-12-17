@@ -17,6 +17,9 @@ function Paper({record,example}:{record?:PublicRecord;example:boolean}){
 export function PublicationOverlay({record,sourcePublication,example,onClose,onNavigate,inline=false}:{record?:PublicRecord;sourcePublication?:PublicRecord;example:boolean;inline?:boolean;onClose:()=>void;onNavigate?:(view:NavigationView)=>void}){
  const dialog=useRef<HTMLDialogElement>(null),title=useRef<HTMLHeadingElement>(null),progressScroll=useRef<HTMLDivElement>(null);
  const [image,setImage]=useState(0),[sourceOpen,setSourceOpen]=useState(false);
+ const [consultationOpen,setConsultationOpen]=useState(false);
+ const consultationRecord=record?{...record,kind:"publication" as const,title:"Initial management consultation report — Second Self Technologies, Inc."}:undefined;
+ const selectedDocument=consultationOpen?consultationRecord:sourcePublication;
  const progress=record?.kind==="progress";
  const media=record?.media||[];
  const activeMedia=media[image]||media[0];
@@ -27,17 +30,18 @@ export function PublicationOverlay({record,sourcePublication,example,onClose,onN
   const url=new URL(window.location.href);url.searchParams.delete("document");window.history.replaceState({fullheartPublication:window.history.state?.fullheartPublication===true},"",url.pathname+url.search+url.hash);transitionWorkspace(()=>setSourceOpen(false));
  }
  dismiss.current=()=>{if(sourceOpen)backToProgress();else close.current();};
- function openSource(){if(!sourcePublication)return;const url=new URL(window.location.href);url.searchParams.set("document",sourcePublication.slug);window.history.pushState({fullheartPublication:window.history.state?.fullheartPublication===true,fullheartSource:true},"",url.pathname+url.search+url.hash);transitionWorkspace(()=>setSourceOpen(true));}
- useEffect(()=>{const sync=()=>setSourceOpen(!!sourcePublication&&new URLSearchParams(window.location.search).get("document")===sourcePublication.slug);sync();window.addEventListener("popstate",sync);return()=>window.removeEventListener("popstate",sync);},[sourcePublication]);
+ function openConsultation(){const url=new URL(window.location.href);url.searchParams.set("document","consultation-report");window.history.pushState({fullheartPublication:window.history.state?.fullheartPublication===true,fullheartSource:true},"",url.pathname+url.search+url.hash);transitionWorkspace(()=>{setConsultationOpen(true);setSourceOpen(true);});}
+ function openSource(){setConsultationOpen(false);if(!sourcePublication)return;const url=new URL(window.location.href);url.searchParams.set("document",sourcePublication.slug);window.history.pushState({fullheartPublication:window.history.state?.fullheartPublication===true,fullheartSource:true},"",url.pathname+url.search+url.hash);transitionWorkspace(()=>setSourceOpen(true));}
+ useEffect(()=>{const sync=()=>{const doc=new URLSearchParams(window.location.search).get("document");setConsultationOpen(doc==="consultation-report");setSourceOpen(doc==="consultation-report"||!!sourcePublication&&doc===sourcePublication.slug);};sync();window.addEventListener("popstate",sync);return()=>window.removeEventListener("popstate",sync);},[sourcePublication]);
  useEffect(()=>{if(inline)return;const element=dialog.current!,returnFocus=document.activeElement instanceof HTMLElement?document.activeElement:null,overflow=document.body.style.overflow;document.body.style.overflow="hidden";element.showModal();title.current?.focus();return()=>{element.close();document.body.style.overflow=overflow;requestAnimationFrame(()=>{if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});});};},[inline]);
  useEffect(()=>{title.current?.focus({preventScroll:true});},[sourceOpen]);
  const content=<>
  {!inline&&progress&&!sourceOpen&&<LedgerHeader context="Public development ledger" onNavigate={onNavigate}/>}
- <div className="publication-overlay-bar"><span>FULLHEART ENTERPRISES <small> / {sourceOpen?"ORIGINAL PUBLICATION":progress?"DEVELOPMENT JOURNAL":example?"ILLUSTRATIVE DOCUMENT":"PUBLICATION"}</small></span><button type="button" onClick={()=>dismiss.current()} aria-label={sourceOpen?"Back to progress":"Close publication"}>{sourceOpen?"← Back to progress":progress?"← Back to Ledger":"Close ×"}</button></div>
- <h2 ref={title} id="overlay-title" className="sr-only" tabIndex={-1}>{sourceOpen?sourcePublication?.title:record?.title||"Publication unavailable"}</h2>
+ <div className="publication-overlay-bar"><span>FULLHEART ENTERPRISES <small> / {sourceOpen?(consultationOpen?"ASSOCIATED REPORT":"ORIGINAL PUBLICATION"):progress?"DEVELOPMENT JOURNAL":example?"ILLUSTRATIVE DOCUMENT":"PUBLICATION"}</small></span><button type="button" onClick={()=>dismiss.current()} aria-label={sourceOpen?"Back to progress":"Close publication"}>{sourceOpen?"← Back to progress":progress?"← Back to Ledger":"Close ×"}</button></div>
+ <h2 ref={title} id="overlay-title" className="sr-only" tabIndex={-1}>{sourceOpen?selectedDocument?.title:record?.title||"Publication unavailable"}</h2>
  {progress&&record&&<div ref={progressScroll} hidden={sourceOpen} className="progress-scroll" role="region" aria-label="Scrollable progress workspace" tabIndex={0}>
- <DevelopmentWorkspace record={record} sourcePublication={sourcePublication} onOriginal={openSource}/></div>}
- <div hidden={progress&&!sourceOpen} className="publication-paper-scroll" role="region" aria-label="Scrollable publication document" tabIndex={0}><Paper record={sourceOpen?sourcePublication:record} example={example}/></div>
+ <DevelopmentWorkspace record={record} sourcePublication={sourcePublication} onOriginal={openSource} onDocument={record.resources?.some(r=>r.id.startsWith("publication-page-"))?openConsultation:undefined}/></div>}
+ <div hidden={progress&&!sourceOpen} className="publication-paper-scroll" role="region" aria-label="Scrollable publication document" tabIndex={0}><Paper record={sourceOpen?selectedDocument:record} example={example}/></div>
  </>;
  return inline?<section className={"inline-publication "+(progress&&!sourceOpen?"inline-progress":"inline-document")} aria-labelledby="overlay-title" onKeyDown={e=>{if(e.key==="Escape"&&!(e.target as HTMLElement).closest("dialog")){e.preventDefault();dismiss.current();}}}>{content}</section>:<dialog ref={dialog} className={"publication-overlay "+(progress&&!sourceOpen?"progress-overlay":"")} aria-labelledby="overlay-title" onCancel={e=>{e.preventDefault();dismiss.current();}} onClick={e=>{if(e.target!==e.currentTarget)return;const b=e.currentTarget.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dismiss.current();}}>{content}</dialog>;
 }
