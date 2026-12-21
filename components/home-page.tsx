@@ -11,7 +11,7 @@ import { records as exampleRecords, displayDate } from "@/lib/ledger";
 import { recordLabel, normalizeRecordStage, type PublicRecord } from "@/lib/record-schema.ts";
 function Layers(){return <svg viewBox="0 0 52 52" fill="none" aria-hidden="true"><path d="m5 15 21-11 21 11-21 11L5 15Zm0 12 21 11 21-11M5 39l21 10 21-10" stroke="currentColor" strokeWidth="3" strokeLinejoin="round"/></svg>;}
 const viewCopy:Record<NavigationView,{title:string;subtitle:string}>={
- home:{title:"Public development ledger",subtitle:"Official company plans, upgrades, and deliverables"},
+ home:{title:"Public operating system",subtitle:"Official company plans, upgrades, and deliverables"},
  updates:{title:"Latest updates",subtitle:"The publication record, newest first"},
  companies:{title:"Companies",subtitle:"Explore the organizations named in published records"},
  deliverables:{title:"Deliverables",subtitle:"Defined outcomes and their public documents"},
