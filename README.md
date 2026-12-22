@@ -1,20 +1,14 @@
 # Public Fullheart OS
 
-Fullheart Enterprises public website and development ledger, built with Next.js.
+Fullheart Enterprises public operating system, built with Next.js.
 
-## Empty-ledger launch
+This permanent folder is the authoritative development working copy. See [VERSIONING.md](VERSIONING.md) for checkpoints, releases and recovery.
 
-Cloud deployments default to an empty ledger. The design and navigation are available, while demonstration entries, example routes and local saved records are not published. No live Revena integration is configured.
+## Run locally
 
-`LEDGER_LAUNCH_EMPTY=1` explicitly enables this mode locally. Cloud entry publishing remains disabled unless `LEDGER_LAUNCH_EMPTY=0` is intentionally configured after production storage and authorization review.
+- `npm ci` when dependencies need installing
+- `npm run dev -- --hostname 127.0.0.1 --port 3099` for development
+- `npm run build` to validate a release
+- `VERCEL=1 npm start -- --hostname 127.0.0.1 --port 3099` to preview the built release using its public-record configuration
 
-## Development
-
-- `npm ci`
-- `npm run dev`
-- `npm run build`
-- `npm start`
-
-Local authoring tools are under `scripts/`; local data is excluded from Git and CLI deployment uploads. Existing form submissions use local filesystem storage and are disabled on Vercel until a durable backend is configured.
-
-The public ledger API is read-only. Drafts, revision history and internal identity stores are not public API data. Current public record stages are Publication, In progress and Delivered.
+Only approved public records in `lib/released-publications.json` belong in releases. Local authoring data, private documents and identity registries stay outside Git. No live Revena connection is configured.
