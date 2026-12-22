@@ -67,3 +67,16 @@
 @media(max-width:650px){.public-os .ledger-header nav .view-nav-button{font-size:10px;gap:4px;min-width:0}.public-os .ledger-header nav .view-nav-button>.ledger-icon{width:12px;height:12px}.public-os .ledger-header nav .view-nav-button>span{white-space:nowrap}.public-os .os-reference-lockup{max-width:100%}}
 .public-os .publication-section .publication-feed .publication-card:first-child{border-color:#474c55;box-shadow:0 2px 7px #0003}.public-os .publication-section .publication-feed .publication-card:hover,.public-os .publication-section .publication-feed .publication-card:focus-visible{border-color:#8b95a4;box-shadow:0 5px 14px #0004}
 .public-os .about-guide .ledger-kicker{color:#b0d1ff}.public-os .about-guide .about-lead h3{color:#f3f4f6}.public-os .about-guide .about-principles h4,.public-os .about-guide .about-integrity h4,.public-os .about-guide .about-participation h4{color:#edf1f7}.public-os .about-guide .about-principles article>span{color:#b0d1ff}.public-os .about-guide .about-section-title{color:#becbdf}.public-os .about-participation{margin:24px 0;padding:17px 20px;border-left:2px solid var(--fcs-innovation);background:#30273e}.public-os .about-participation h4{margin:0 0 10px;font-size:17px}.public-os .about-participation p{margin:0;font-size:12px;line-height:1.8;color:#c9c1d7}.public-os .about-guide>.view-all-records{background:#2e415b;border:1px solid #6383ab;color:#edf5ff;box-shadow:0 2px 6px #0004;text-shadow:none;border-radius:6px}.public-os .about-guide>.view-all-records:hover{background:#3b5475;border-color:#a2c3f1;box-shadow:0 3px 10px #0005}
+
+/* Local wall clock stays above the workspace description, outside its scrolling records. */
+.public-os .workspace-clock{margin:0 0 9px;color:#e9edf4;font-size:13px;line-height:1.5;letter-spacing:.2px}
+.public-os .workspace-clock time{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px}
+.public-os .workspace-clock-time{font-size:17px;font-weight:650;font-variant-numeric:tabular-nums}
+.public-os .workspace-clock-divider{color:#858d9a}
+.public-os .workspace-clock-date{color:#bec7d5}
+@media(max-width:650px){.public-os .workspace-clock{font-size:11px;margin-bottom:7px}.public-os .workspace-clock time{gap:6px}.public-os .workspace-clock-time{font-size:15px}}
+/* Compact the Overview heading so records receive the reclaimed height. */
+.public-os .publication-section.central-view.view-home{padding-top:14px}
+.public-os .view-home .workspace-caption{padding-bottom:8px}
+.public-os .view-home .workspace-clock{margin-bottom:6px}
+@media(max-width:650px){.public-os .publication-section.central-view.view-home{padding-top:9px}.public-os .view-home .workspace-caption{padding-bottom:7px}.public-os .view-home .workspace-clock{margin-bottom:5px}}
